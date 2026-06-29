@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Estudio Comercial — Apoyo Logístico | Análisis de Mercado 2024-2025</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+  :root {
+    --navy:    #0A1628;
+    --ink:     #1A2540;
+    --blue:    #1E4DB7;
+    --accent:  #00C2FF;
+    --gold:    #F5A623;
+    --green:   #00C48C;
+    --red:     #F03E3E;
+    --bg:      #F0F4FA;
+    --card:    #FFFFFF;
+    --border:  #DDE3EF;
+    --txt:     #1A2540;
+    --muted:   #6B7B9A;
+    --alta:    #00C48C;
+    --media:   #F5A623;
+    --baja:    #F03E3E;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Helvetica Neue', Arial, sans-serif; background: var(--bg); color: var(--txt); }
+
+  /* HEADER */
+  header {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--ink) 60%, #0D2247 100%);
+    color: #fff; padding: 40px 48px 32px;
+    position: relative; overflow: hidden;
+  }
+  header::after {
+    content: ''; position: absolute; right: -60px; top: -60px;
+    width: 320px; height: 320px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,194,255,0.12) 0%, transparent 70%);
+  }
+  header::before {
+    content: ''; position: absolute; left: 40%; bottom: -40px;
+    width: 200px; height: 200px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(245,166,35,0.08) 0%, transparent 70%);
+  }
+  .header-tag { font-size: 11px; font-weight: 700; letter-spacing: 3px; color: var(--accent); text-transform: uppercase; margin-bottom: 12px; }
+  header h1 { font-size: 32px; font-weight: 800; line-height: 1.15; margin-bottom: 8px; }
+  header h1 span { color: var(--accent); }
+  header p { font-size: 14px; color: rgba(255,255,255,0.6); max-width: 580px; margin-bottom: 24px; }
+  .header-meta { display: flex; gap: 32px; flex-wrap: wrap; }
+  .meta-item { display: flex; flex-direction: column; }
+  .meta-val { font-size: 28px; font-weight: 800; color: #fff; }
+  .meta-lbl { font-size: 11px; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 1px; }
+
+  /* LAYOUT */
+  main { max-width: 1280px; margin: 0 auto; padding: 32px 24px 64px; }
+  .section-title {
+    font-size: 13px; font-weight: 700; letter-spacing: 2px; color: var(--blue);
+    text-transform: uppercase; margin: 40px 0 16px; display: flex; align-items: center; gap: 10px;
+  }
+  .section-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+  /* KPI ROW */
+  .kpi-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-bottom: 8px; }
+  .kpi {
+    background: var(--card); border-radius: 10px; padding: 20px 16px;
+    border: 1px solid var(--border); border-top: 3px solid var(--blue);
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .kpi.gold  { border-top-color: var(--gold); }
+  .kpi.green { border-top-color: var(--green); }
+  .kpi.red   { border-top-color: var(--red); }
+  .kpi.cyan  { border-top-color: var(--accent); }
+  .kpi-val { font-size: 32px; font-weight: 900; color: var(--ink); }
+  .kpi-lbl { font-size: 12px; color: var(--muted); font-weight: 500; }
+  .kpi-sub { font-size: 11px; color: var(--muted); margin-top: 4px; }
+
+  /* GRID */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
+  .grid-32 { display: grid; grid-template-columns: 1.6fr 1fr; gap: 20px; }
+  .grid-23 { display: grid; grid-template-columns: 1fr 1.6fr; gap: 20px; }
+
+  /* CARDS */
+  .card {
+    background: var(--card); border-radius: 12px; border: 1px solid var(--border);
+    padding: 24px; overflow: hidden;
+  }
+  .card-title { font-size: 13px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
+  .card-sub   { font-size: 11px; color: var(--muted); margin-bottom: 16px; }
+  canvas { max-height: 240px; }
+
+  /* PRIORITY TABLE */
+  .priority-grid { display: flex; flex-direction: column; gap: 6px; }
+  .empresa-row {
+    display: grid; grid-template-columns: 3fr 1.5fr 1fr 1fr;
+    align-items: center; gap: 8px; padding: 8px 12px;
+    border-radius: 8px; font-size: 12px; border: 1px solid var(--border);
+    transition: background 0.15s;
+  }
+  .empresa-row:hover { background: #F7F9FF; }
+  .empresa-row .nombre { font-weight: 600; color: var(--ink); }
+  .empresa-row .sector { color: var(--muted); font-size: 11px; }
+  .empresa-row .factura { font-weight: 700; text-align: right; color: var(--ink); }
+  .badge {
+    padding: 3px 8px; border-radius: 20px; font-size: 10px; font-weight: 700;
+    text-align: center; white-space: nowrap;
+  }
+  .badge-alta   { background: #E6FBF4; color: #00875A; }
+  .badge-media  { background: #FFF4E0; color: #B86800; }
+  .badge-baja   { background: #FFEAEA; color: #B80000; }
+  .col-hdr { font-size: 10px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+
+  /* MATRIX */
+  .matrix-wrap { position: relative; height: 280px; }
+  .matrix-svg { width: 100%; height: 100%; }
+
+  /* PAIN POINTS */
+  .pain-list { display: flex; flex-direction: column; gap: 8px; }
+  .pain-item {
+    display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px;
+    border-radius: 8px; border: 1px solid var(--border);
+  }
+  .pain-icon { font-size: 18px; flex-shrink: 0; }
+  .pain-body .pain-title { font-size: 12px; font-weight: 700; color: var(--ink); }
+  .pain-body .pain-desc  { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .pain-body .pain-count { font-size: 10px; font-weight: 700; color: var(--blue); margin-top: 3px; }
+
+  /* FUNNEL */
+  .funnel { display: flex; flex-direction: column; gap: 6px; }
+  .funnel-row { display: flex; align-items: center; gap: 10px; }
+  .funnel-bar-wrap { flex: 1; background: var(--bg); border-radius: 4px; height: 28px; overflow: hidden; }
+  .funnel-bar { height: 100%; border-radius: 4px; display: flex; align-items: center; padding-left: 12px; font-size: 12px; font-weight: 700; color: #fff; transition: width 0.8s ease; }
+  .funnel-lbl { width: 130px; font-size: 11px; color: var(--muted); text-align: right; }
+  .funnel-num { width: 30px; font-size: 13px; font-weight: 800; color: var(--ink); text-align: right; }
+
+  /* SECTOR CARDS */
+  .sector-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .sector-card {
+    border-radius: 10px; padding: 14px 12px; border: 1px solid var(--border);
+    background: var(--card); display: flex; flex-direction: column; gap: 4px;
+  }
+  .sector-card .sc-icon { font-size: 20px; margin-bottom: 4px; }
+  .sector-card .sc-name { font-size: 11px; font-weight: 700; color: var(--ink); }
+  .sector-card .sc-n    { font-size: 22px; font-weight: 900; color: var(--blue); }
+  .sector-card .sc-val  { font-size: 10px; color: var(--muted); }
+  .sector-card .sc-tag  { font-size: 10px; font-weight: 600; color: var(--green); }
+
+  /* TOP CLIENTES */
+  .top-list { display: flex; flex-direction: column; gap: 10px; }
+  .top-item {
+    display: flex; align-items: center; gap: 12px; padding: 12px 14px;
+    border-radius: 10px; border: 1px solid var(--border); background: #FAFBFF;
+  }
+  .top-num { font-size: 20px; font-weight: 900; color: var(--border); width: 28px; text-align: center; }
+  .top-body { flex: 1; }
+  .top-name { font-size: 13px; font-weight: 700; color: var(--ink); }
+  .top-desc { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .top-meta { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
+  .top-factura { font-size: 12px; font-weight: 700; color: var(--green); }
+  .top-pain { font-size: 11px; color: var(--muted); font-style: italic; }
+  .top-score { padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; }
+  .score-a { background: #E6FBF4; color: #00875A; }
+  .score-b { background: #FFF4E0; color: #B86800; }
+
+  /* ARGUMENTO */
+  .arg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .arg-card {
+    border-radius: 10px; padding: 16px; border: 1px solid var(--border);
+    background: linear-gradient(135deg, #F7F9FF 0%, #fff 100%);
+    border-left: 4px solid var(--blue);
+  }
+  .arg-card.gold { border-left-color: var(--gold); }
+  .arg-card.green { border-left-color: var(--green); }
+  .arg-card.cyan  { border-left-color: var(--accent); }
+  .arg-perfil { font-size: 10px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+  .arg-frase  { font-size: 13px; font-weight: 700; color: var(--ink); margin-bottom: 4px; line-height: 1.4; }
+  .arg-entrada { font-size: 11px; color: var(--muted); }
+  .arg-entrada span { font-weight: 600; color: var(--blue); }
+
+  /* TIMELINE */
+  .timeline { display: flex; gap: 0; }
+  .tl-step { flex: 1; display: flex; flex-direction: column; align-items: center; }
+  .tl-circle {
+    width: 40px; height: 40px; border-radius: 50%; background: var(--blue);
+    color: #fff; display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 14px; position: relative; z-index: 1;
+  }
+  .tl-circle.gold { background: var(--gold); }
+  .tl-circle.green { background: var(--green); }
+  .tl-circle.accent { background: var(--accent); }
+  .tl-line { position: relative; width: 100%; height: 2px; background: var(--border); top: 20px; }
+  .tl-body { text-align: center; padding: 12px 8px 0; }
+  .tl-title { font-size: 11px; font-weight: 700; color: var(--ink); }
+  .tl-desc  { font-size: 10px; color: var(--muted); margin-top: 3px; line-height: 1.4; }
+  .tl-meta  { font-size: 10px; font-weight: 700; color: var(--blue); margin-top: 4px; }
+
+  /* FOOTER */
+  footer {
+    background: var(--navy); color: rgba(255,255,255,0.4); text-align: center;
+    padding: 20px; font-size: 11px; margin-top: 0;
+  }
+  footer span { color: var(--accent); font-weight: 600; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-tag">Estudio Comercial Interno · Junio 2026</div>
+  <h1>Análisis de Mercado<br><span>Apoyo Logístico para Ecommerce</span></h1>
+  <p>Análisis de potencial comercial basado en 71 empresas identificadas en el Vallès Oriental, Vallès Occidental y el ecosistema ecommerce español 2024-2025.</p>
+  <div class="header-meta">
+    <div class="meta-item"><span class="meta-val">71</span><span class="meta-lbl">Empresas analizadas</span></div>
+    <div class="meta-item"><span class="meta-val">39</span><span class="meta-val" style="font-size:18px;color:var(--accent)">🟢</span><span class="meta-lbl">Prioridad alta</span></div>
+    <div class="meta-item"><span class="meta-val">2</span><span class="meta-lbl">Segmentos objetivo</span></div>
+    <div class="meta-item"><span class="meta-val">€4.4B</span><span class="meta-lbl">Logística ecomm ES 2025</span></div>
+  </div>
+</header>
+
+<main>
+
+  <!-- ─── KPIs ─── -->
+  <div class="section-title">Resumen ejecutivo</div>
+  <div class="kpi-row">
+    <div class="kpi green">
+      <span class="kpi-val">28</span>
+      <span class="kpi-lbl">Ecommerces prospectables</span>
+      <span class="kpi-sub">Crecimiento verificado 2024-25</span>
+    </div>
+    <div class="kpi">
+      <span class="kpi-val">43</span>
+      <span class="kpi-lbl">Fabricantes/industria B2B</span>
+      <span class="kpi-sub">Vallès Oriental + Occidental</span>
+    </div>
+    <div class="kpi gold">
+      <span class="kpi-val">11</span>
+      <span class="kpi-lbl">Clientes potenciales TOP</span>
+      <span class="kpi-sub">Necesidad logística inmediata</span>
+    </div>
+    <div class="kpi cyan">
+      <span class="kpi-val">+18%</span>
+      <span class="kpi-lbl">Crecimiento ecomm Q1-2025</span>
+      <span class="kpi-sub">Más pedidos = más logística</span>
+    </div>
+    <div class="kpi red">
+      <span class="kpi-val">53%</span>
+      <span class="kpi-lbl">Coste última milla s/total</span>
+      <span class="kpi-sub">Principal driver de outsourcing</span>
+    </div>
+  </div>
+
+  <!-- ─── GRÁFICOS PRINCIPALES ─── -->
+  <div class="section-title">Distribución del universo comercial</div>
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-title">Prioridad por segmento</div>
+      <div class="card-sub">Ecommerce + Industria Vallès</div>
+      <canvas id="chartPrioridad"></canvas>
+    </div>
+    <div class="card">
+      <div class="card-title">Ecommerce por sector</div>
+      <div class="card-sub">28 empresas identificadas</div>
+      <canvas id="chartSectores"></canvas>
+    </div>
+    <div class="card">
+      <div class="card-title">Industria Vallès por CNAE</div>
+      <div class="card-sub">43 empresas – Oportunidad logística</div>
+      <canvas id="chartCnae"></canvas>
+    </div>
+  </div>
+
+  <!-- ─── PAIN POINTS + FUNNEL ─── -->
+  <div class="section-title">Necesidades logísticas detectadas</div>
+  <div class="grid-32">
+    <div class="card">
+      <div class="card-title">Pain points logísticos principales</div>
+      <div class="card-sub">Frecuencia detectada en análisis de mercado</div>
+      <canvas id="chartPainPoints" style="max-height:220px"></canvas>
+    </div>
+    <div class="card">
+      <div class="card-title">Embudo de priorización</div>
+      <div class="card-sub">De universo total a cierres estimados</div>
+      <div class="funnel" style="margin-top:8px">
+        <div class="funnel-row">
+          <div class="funnel-lbl">Universo total</div>
+          <div class="funnel-bar-wrap"><div class="funnel-bar" style="width:100%;background:var(--blue)">71</div></div>
+          <div class="funnel-num">71</div>
+        </div>
+        <div class="funnel-row">
+          <div class="funnel-lbl">Cualificados</div>
+          <div class="funnel-bar-wrap"><div class="funnel-bar" style="width:72%;background:#1E6DD5">51</div></div>
+          <div class="funnel-num">51</div>
+        </div>
+        <div class="funnel-row">
+          <div class="funnel-lbl">Alta prioridad</div>
+          <div class="funnel-bar-wrap"><div class="funnel-bar" style="width:55%;background:var(--gold)">39</div></div>
+          <div class="funnel-num">39</div>
+        </div>
+        <div class="funnel-row">
+          <div class="funnel-lbl">Contactar ya</div>
+          <div class="funnel-bar-wrap"><div class="funnel-bar" style="width:30%;background:#D4840A">21</div></div>
+          <div class="funnel-num">21</div>
+        </div>
+        <div class="funnel-row">
+          <div class="funnel-lbl">Cierre estimado</div>
+          <div class="funnel-bar-wrap"><div class="funnel-bar" style="width:15%;background:var(--green)">8-11</div></div>
+          <div class="funnel-num">~10</div>
+        </div>
+      </div>
+      <p style="font-size:10px;color:var(--muted);margin-top:12px">Ratio conversión estimado B2B logística: 15-20%</p>
+    </div>
+  </div>
+
+  <!-- ─── SECTORES DESTACADOS ─── -->
+  <div class="section-title">Sectores con mayor potencial para apoyo logístico</div>
+  <div class="sector-cards">
+    <div class="sector-card">
+      <div class="sc-icon">💄</div>
+      <div class="sc-name">Cosmética / Salud</div>
+      <div class="sc-n">13</div>
+      <div class="sc-val">Empresas identificadas</div>
+      <div class="sc-tag">▲ Alta prioridad</div>
+    </div>
+    <div class="sector-card">
+      <div class="sc-icon">👗</div>
+      <div class="sc-name">Moda / Textil</div>
+      <div class="sc-n">12</div>
+      <div class="sc-val">Empresas identificadas</div>
+      <div class="sc-tag">▲ Alta prioridad</div>
+    </div>
+    <div class="sector-card">
+      <div class="sc-icon">🍎</div>
+      <div class="sc-name">Alimentación saludable</div>
+      <div class="sc-n">8</div>
+      <div class="sc-val">Empresas identificadas</div>
+      <div class="sc-tag">◆ Media prioridad</div>
+    </div>
+    <div class="sector-card">
+      <div class="sc-icon">🐾</div>
+      <div class="sc-name">Mascotas</div>
+      <div class="sc-n">6</div>
+      <div class="sc-val">Empresas identificadas</div>
+      <div class="sc-tag">▲ Alta prioridad</div>
+    </div>
+    <div class="sector-card">
+      <div class="sc-icon">🛋️</div>
+      <div class="sc-name">Hogar / Muebles</div>
+      <div class="sc-n">5</div>
+      <div class="sc-val">Empresas identificadas</div>
+      <div class="sc-tag">◆ Media — white glove</div>
+    </div>
+    <div class="sector-card">
+      <div class="sc-icon">🧪</div>
+      <div class="sc-name">Detergentes / Químico</div>
+      <div class="sc-n">8</div>
+      <div class="sc-val">Empresas identificadas</div>
+      <div class="sc-tag">◆ Media prioridad</div>
+    </div>
+    <div class="sector-card">
+      <div class="sc-icon">💊</div>
+      <div class="sc-name">Suplementos</div>
+      <div class="sc-n">5</div>
+      <div class="sc-val">Empresas identificadas</div>
+      <div class="sc-tag">▲ Suscripción recurrente</div>
+    </div>
+    <div class="sector-card">
+      <div class="sc-icon">♻️</div>
+      <div class="sc-name">Circular / Segunda mano</div>
+      <div class="sc-n">4</div>
+      <div class="sc-val">Empresas identificadas</div>
+      <div class="sc-tag">▲ Logística inversa</div>
+    </div>
+  </div>
+
+  <!-- ─── TABLA PRIORIDAD ─── -->
+  <div class="section-title">Ranking de empresas potenciales — Prioridad máxima</div>
+  <div class="card">
+    <div class="card-title">Top 20 clientes potenciales ordenados por urgencia + potencial</div>
+    <div class="card-sub">Basado en: señal de crecimiento confirmada × modelo logístico actual deficiente × capacidad de pago verificada</div>
+    <br>
+    <div class="priority-grid">
+      <div class="empresa-row" style="background:#F7F9FF">
+        <span class="col-hdr">Empresa</span>
+        <span class="col-hdr">Sector</span>
+        <span class="col-hdr" style="text-align:right">Facturación</span>
+        <span class="col-hdr" style="text-align:center">Prioridad</span>
+      </div>
+      <!-- ALTA -->
+      <div class="empresa-row"><span class="nombre">1. MiiN Cosmetics</span><span class="sector">K-Beauty / Cosmética</span><span class="factura">25M€</span><span><div class="badge badge-alta">🟢 ALTA</div></span></div>
+      <div class="empresa-row"><span class="nombre">2. Clotsy Brand</span><span class="sector">Moda sostenible</span><span class="factura">2M€ est.</span><span><div class="badge badge-alta">🟢 ALTA</div></span></div>
+      <div class="empresa-row"><span class="nombre">3. Jelly Pills</span><span class="sector">Suplementos gominola</span><span class="factura">1,2M€</span><span><div class="badge badge-alta">🟢 ALTA</div></span></div>
+      <div class="empresa-row"><span class="nombre">4. FLiPO</span><span class="sector">Gafas modulares DTC</span><span class="factura">2M€ est.</span><span><div class="badge badge-alta">🟢 ALTA</div></span></div>
+      <div class="empresa-row"><span class="nombre">5. Ecodicta</span><span class="sector">Fashion sharing / suscripción</span><span class="factura">1,5M€ est.</span><span><div class="badge badge-alta">🟢 ALTA</div></span></div>
+      <div class="empresa-row"><span class="nombre">6. PetGo</span><span class="sector">Mascotas pure player</span><span class="factura">0,5M€ est.</span><span><div class="badge badge-alta">🟢 ALTA</div></span></div>
+      <div class="empresa-row"><span class="nombre">7. Okeymas</span><span class="sector">Alimentación mascotas</span><span class="factura">1M€ est.</span><span><div class="badge badge-alta">🟢 ALTA</div></span></div>
+      <div class="empresa-row"><span class="nombre">8. Mapsalab</span><span class="sector">Suplementos deportivos</span><span class="factura">0,7M€ est.</span><span><div class="badge badge-alta">🟢 ALTA</div></span></div>
+      <div class="empresa-row"><span class="nombre">9. Beflamboyant</span><span class="sector">Moda inclusiva</span><span class="factura">3M€ est.</span><span><div class="badge badge-alta">🟢 ALTA</div></span></div>
+      <div class="empresa-row"><span class="nombre">10. Simbiotia</span><span class="sector">Probióticos suscripción</span><span class="factura">0,7M€ est.</span><span><div class="badge badge-alta">🟢 ALTA</div></span></div>
+      <div class="empresa-row"><span class="nombre">11. Recovo</span><span class="sector">Marketplace telas B2B</span><span class="factura">2M€ est.</span><span><div class="badge badge-alta">🟢 ALTA</div></span></div>
+      <!-- MEDIA -->
+      <div class="empresa-row"><span class="nombre">12. Rofersam, S.A.</span><span class="sector">Cosméticos fabricante</span><span class="factura">3M€ est.</span><span><div class="badge badge-media">🟡 MEDIA</div></span></div>
+      <div class="empresa-row"><span class="nombre">13. Freshly Cosmetics</span><span class="sector">Cosmética natural</span><span class="factura">45M€</span><span><div class="badge badge-media">🟡 MEDIA</div></span></div>
+      <div class="empresa-row"><span class="nombre">14. Relber, S.A.</span><span class="sector">Detergentes fabricante</span><span class="factura">5M€ est.</span><span><div class="badge badge-media">🟡 MEDIA</div></span></div>
+      <div class="empresa-row"><span class="nombre">15. Colvin</span><span class="sector">Flores DTC</span><span class="factura">26M€</span><span><div class="badge badge-media">🟡 MEDIA</div></span></div>
+      <div class="empresa-row"><span class="nombre">16. Hannun</span><span class="sector">Muebles artesanales</span><span class="factura">7M€ est.</span><span><div class="badge badge-media">🟡 MEDIA</div></span></div>
+      <div class="empresa-row"><span class="nombre">17. PROHIGIENE</span><span class="sector">Mayorista higiene Vallès</span><span class="factura">2M€ est.</span><span><div class="badge badge-media">🟡 MEDIA</div></span></div>
+      <div class="empresa-row"><span class="nombre">18. Moncosmetic</span><span class="sector">Cosmética decorativa</span><span class="factura">2M€ est.</span><span><div class="badge badge-media">🟡 MEDIA</div></span></div>
+      <div class="empresa-row"><span class="nombre">19. Alma Secret</span><span class="sector">Cosmética natural cert.</span><span class="factura">5M€ est.</span><span><div class="badge badge-media">🟡 MEDIA</div></span></div>
+      <div class="empresa-row"><span class="nombre">20. Bolsalea</span><span class="sector">Packaging eco B2B</span><span class="factura">3M€ est.</span><span><div class="badge badge-media">🟡 MEDIA</div></span></div>
+    </div>
+  </div>
+
+  <!-- ─── TOP 5 RAZONADO ─── -->
+  <div class="section-title">Top 5 oportunidades inmediatas — Análisis detallado</div>
+  <div class="top-list">
+    <div class="top-item">
+      <div class="top-num">1</div>
+      <div class="top-body">
+        <div class="top-name">MiiN Cosmetics — miin-cosmetics.com</div>
+        <div class="top-desc">K-Beauty Barcelona. +63% facturación 2024 → 25M€. Abre 20 tiendas EU en 2025. Contrata 130 personas esp. en logística.</div>
+        <div class="top-meta">
+          <span class="top-factura">25M€ · Confirmado</span>
+          <span class="top-pain">Pain: necesitan red distribución EU urgente para soportar apertura tiendas</span>
+        </div>
+      </div>
+      <span class="top-score score-a">Score A+</span>
+    </div>
+    <div class="top-item">
+      <div class="top-num">2</div>
+      <div class="top-body">
+        <div class="top-name">Clotsy Brand — clotsybrand.com</div>
+        <div class="top-desc">Moda sostenible Valencia. Crecimiento triple dígito cada año. 183K seguidores. 40% tasa repetición. Finalistas Ecommerce Awards 2024.</div>
+        <div class="top-meta">
+          <span class="top-factura">~2M€ · Estimado</span>
+          <span class="top-pain">Pain: gestión picos en lanzamientos y devoluciones moda (30%)</span>
+        </div>
+      </div>
+      <span class="top-score score-a">Score A</span>
+    </div>
+    <div class="top-item">
+      <div class="top-num">3</div>
+      <div class="top-body">
+        <div class="top-name">Jelly Pills — jellypills.com</div>
+        <div class="top-desc">Suplementos gominola Barcelona/Cambrils. +250% crecimiento previsto 2025. Ronda 1M€ jul-2024. 12 personas. Expansión EEUU y EU.</div>
+        <div class="top-meta">
+          <span class="top-factura">1,2M€ · Confirmado</span>
+          <span class="top-pain">Pain: logística multi-país inminente sin operador. Tienen liquidez para pagarlo.</span>
+        </div>
+      </div>
+      <span class="top-score score-a">Score A</span>
+    </div>
+    <div class="top-item">
+      <div class="top-num">4</div>
+      <div class="top-body">
+        <div class="top-name">Ecodicta — ecodicta.com</div>
+        <div class="top-desc">Suscripción moda circular Madrid. Modelo "recibe-devuelve" genera logística inversa masiva diaria. Alta intensidad operativa.</div>
+        <div class="top-meta">
+          <span class="top-factura">~1,5M€ · Estimado</span>
+          <span class="top-pain">Pain: logística inversa diaria insostenible sin partner especializado</span>
+        </div>
+      </div>
+      <span class="top-score score-a">Score A</span>
+    </div>
+    <div class="top-item">
+      <div class="top-num">5</div>
+      <div class="top-body">
+        <div class="top-name">Beflamboyant — beflamboyant.com</div>
+        <div class="top-desc">Moda inclusiva Barcelona. 120K seguidores. Amazon EU activo. Buscan alternativa a FBA por costes elevados. Volumen real.</div>
+        <div class="top-meta">
+          <span class="top-factura">~3M€ · Estimado</span>
+          <span class="top-pain">Pain: FBA demasiado caro. Buscan 3PL propio. Motivación clara.</span>
+        </div>
+      </div>
+      <span class="top-score score-b">Score B+</span>
+    </div>
+  </div>
+
+  <!-- ─── ARGUMENTOS DE VENTA ─── -->
+  <div class="section-title">Argumentarios por perfil de cliente</div>
+  <div class="arg-grid">
+    <div class="arg-card">
+      <div class="arg-perfil">Startup post-ronda · Early stage</div>
+      <div class="arg-frase">"Externalizad la logística desde el día 1 y escalad sin invertir en almacén"</div>
+      <div class="arg-entrada">Señal de entrada: <span>Cierre de ronda de inversión anunciada en LinkedIn/prensa</span></div>
+    </div>
+    <div class="arg-card gold">
+      <div class="arg-perfil">Ecommerce en crecimiento 50-200%</div>
+      <div class="arg-frase">"Tu logística actual no aguantará el siguiente nivel. Te acompañamos en el crecimiento."</div>
+      <div class="arg-entrada">Señal de entrada: <span>Comentarios en RRSS sobre retrasos, quejas de clientes en Trustpilot</span></div>
+    </div>
+    <div class="arg-card green">
+      <div class="arg-perfil">Amazon FBA heavy user</div>
+      <div class="arg-frase">"Reducid costes logísticos un 30-40% vs FBA con más control y sin comisiones Amazon"</div>
+      <div class="arg-entrada">Señal de entrada: <span>Posts comparando costes FBA / búsqueda activa de 3PL</span></div>
+    </div>
+    <div class="arg-card cyan">
+      <div class="arg-perfil">Expansión internacional</div>
+      <div class="arg-frase">"Vende en 5 países EU con un solo operador y entregas en 24-48h desde España"</div>
+      <div class="arg-entrada">Señal de entrada: <span>Anuncio de apertura en nuevos mercados / ficha en Europages EU</span></div>
+    </div>
+    <div class="arg-card">
+      <div class="arg-perfil">Modelo suscripción mensual</div>
+      <div class="arg-frase">"Os garantizamos envíos recurrentes sin fallo: vuestro cliente nunca espera su caja"</div>
+      <div class="arg-entrada">Señal de entrada: <span>Lanzamiento suscripción / caja mensual anunciada en RRSS</span></div>
+    </div>
+    <div class="arg-card gold">
+      <div class="arg-perfil">Moda / devoluciones altas</div>
+      <div class="arg-frase">"Gestionamos devoluciones en 48h y las reponéis al stock listas para vender"</div>
+      <div class="arg-entrada">Señal de entrada: <span>Quejas públicas sobre proceso de devoluciones / reviews negativas</span></div>
+    </div>
+    <div class="arg-card green">
+      <div class="arg-perfil">Fabricante industrial Vallès</div>
+      <div class="arg-frase">"Gestionad la distribución de vuestros pedidos B2B sin depender de transportistas genéricos"</div>
+      <div class="arg-entrada">Señal de entrada: <span>Expansión de cartera de clientes / nuevos polígonos activos</span></div>
+    </div>
+    <div class="arg-card cyan">
+      <div class="arg-perfil">Producto frágil / premium</div>
+      <div class="arg-frase">"White glove: vuestro producto llega perfecto o lo asumimos nosotros"</div>
+      <div class="arg-entrada">Señal de entrada: <span>Reviews de clientes con quejas de embalaje o daños en tránsito</span></div>
+    </div>
+  </div>
+
+  <!-- ─── PLAN DE ACCIÓN ─── -->
+  <div class="section-title">Plan de acción comercial recomendado</div>
+  <div class="card">
+    <div class="card-title">Hoja de ruta de prospección — 90 días</div>
+    <div class="card-sub">Basado en la priorización de las 71 empresas analizadas</div>
+    <br>
+    <div class="timeline">
+      <div class="tl-step">
+        <div style="display:flex;align-items:center;width:100%">
+          <div class="tl-circle">1</div>
+          <div class="tl-line"></div>
+        </div>
+        <div class="tl-body">
+          <div class="tl-title">Semana 1-2</div>
+          <div class="tl-desc">Contactar Top 11 ALTA prioridad.<br>LinkedIn + email personalizado.</div>
+          <div class="tl-meta">11 contactos → ~3 demos</div>
+        </div>
+      </div>
+      <div class="tl-step">
+        <div style="display:flex;align-items:center;width:100%">
+          <div class="tl-circle gold">2</div>
+          <div class="tl-line"></div>
+        </div>
+        <div class="tl-body">
+          <div class="tl-title">Semana 3-4</div>
+          <div class="tl-desc">Demos y propuestas a interesados.<br>Seguimiento empresas MEDIA.</div>
+          <div class="tl-meta">3 propuestas → ~1 cierre</div>
+        </div>
+      </div>
+      <div class="tl-step">
+        <div style="display:flex;align-items:center;width:100%">
+          <div class="tl-circle">3</div>
+          <div class="tl-line"></div>
+        </div>
+        <div class="tl-body">
+          <div class="tl-title">Mes 2</div>
+          <div class="tl-desc">Prospección fabricantes Vallès.<br>Foco en cosmética + detergentes.</div>
+          <div class="tl-meta">20 visitas → ~2 propuestas</div>
+        </div>
+      </div>
+      <div class="tl-step">
+        <div style="display:flex;align-items:center;width:100%">
+          <div class="tl-circle green">4</div>
+          <div class="tl-line"></div>
+        </div>
+        <div class="tl-body">
+          <div class="tl-title">Mes 3</div>
+          <div class="tl-desc">Cierre contratos. Onboarding.<br>Referidos de primeros clientes.</div>
+          <div class="tl-meta">8-11 contratos activos</div>
+        </div>
+      </div>
+      <div class="tl-step">
+        <div style="display:flex;align-items:center;width:100%">
+          <div class="tl-circle accent">∞</div>
+          <div class="tl-line" style="background:transparent"></div>
+        </div>
+        <div class="tl-body">
+          <div class="tl-title">Seguimiento</div>
+          <div class="tl-desc">Monitor señales: rondas, premios,<br>quejas logísticas en RRSS.</div>
+          <div class="tl-meta">Pipeline continuo</div>
+        </div>
+      </div>
+    </div>
+    <br><br>
+
+    <!-- PAIN POINTS PANEL -->
+    <div class="card-title">Pain points logísticos detectados por frecuencia</div>
+    <div class="card-sub">Oportunidades de servicio para tu propuesta comercial</div>
+    <br>
+    <div class="pain-list">
+      <div class="pain-item">
+        <div class="pain-icon">📦</div>
+        <div class="pain-body">
+          <div class="pain-title">Escalar sin almacén propio (fulfillment 3PL)</div>
+          <div class="pain-desc">Ecommerces en crecimiento que hacen logística en casa y ya no pueden. Quieren externalizar sin perder control.</div>
+          <div class="pain-count">18 empresas afectadas · Oportunidad: contrato recurrente mensual</div>
+        </div>
+      </div>
+      <div class="pain-item">
+        <div class="pain-icon">🔄</div>
+        <div class="pain-body">
+          <div class="pain-title">Logística inversa / Gestión devoluciones</div>
+          <div class="pain-desc">Moda = 30% de devoluciones. Fashion circular = 100% logística inversa. Sin sistema es un caos y dinero perdido.</div>
+          <div class="pain-count">11 empresas afectadas · Oportunidad: servicio diferencial de alto valor</div>
+        </div>
+      </div>
+      <div class="pain-item">
+        <div class="pain-icon">🌍</div>
+        <div class="pain-body">
+          <div class="pain-title">Expansión cross-border España-EU</div>
+          <div class="pain-desc">Marcas que venden en 3-6 países sin almacén local. Entregas lentas y caras desde España a Francia, Italia, Alemania.</div>
+          <div class="pain-count">14 empresas afectadas · Oportunidad: fulfillment multi-país + custom clearing</div>
+        </div>
+      </div>
+      <div class="pain-item">
+        <div class="pain-icon">💸</div>
+        <div class="pain-body">
+          <div class="pain-title">Amazon FBA demasiado caro</div>
+          <div class="pain-desc">Muchas marcas con +30% de ventas en Amazon pagan comisiones 35-45% entre fee y FBA. Buscan alternativa 3PL propia.</div>
+          <div class="pain-count">8 empresas afectadas · Oportunidad: pitch "ahorra 30-40% vs FBA"</div>
+        </div>
+      </div>
+      <div class="pain-item">
+        <div class="pain-icon">📅</div>
+        <div class="pain-body">
+          <div class="pain-title">Picos de demanda / Estacionalidad</div>
+          <div class="pain-desc">Moda de baño, Navidad, Black Friday, lanzamientos virales. La infraestructura propia no escala. Necesitan elasticidad.</div>
+          <div class="pain-count">9 empresas afectadas · Oportunidad: contrato variable con capacidad elástica</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer>Estudio Comercial Interno · <span>Apoyo Logístico</span> · Datos recabados Junio 2026 · 71 empresas analizadas · Vallès Oriental + Occidental + Ecommerce España 2024-2025</footer>
+
+<script>
+// ── CHART 1: Prioridad global ──
+new Chart(document.getElementById('chartPrioridad'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Alta Prioridad', 'Media Prioridad', 'Baja Prioridad'],
+    datasets: [{
+      data: [39, 27, 5],
+      backgroundColor: ['#00C48C', '#F5A623', '#F03E3E'],
+      borderWidth: 3, borderColor: '#fff'
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: true,
+    plugins: {
+      legend: { position: 'bottom', labels: { font: { size: 10 }, padding: 10 } },
+      tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ${ctx.raw} empresas` } }
+    }
+  }
+});
+
+// ── CHART 2: Sectores ecommerce ──
+new Chart(document.getElementById('chartSectores'), {
+  type: 'bar',
+  data: {
+    labels: ['Cosmética/Salud','Moda','Suplementos','Mascotas','Hogar','Alimentación','Circular','B2B'],
+    datasets: [{
+      data: [7, 5, 3, 3, 3, 3, 2, 2],
+      backgroundColor: ['#1E4DB7','#1E6DD5','#2887E5','#3A98EF','#4FAAFF','#65BBFF','#7BCBFF','#90DAFF'],
+      borderRadius: 6
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: true,
+    plugins: { legend: { display: false } },
+    scales: {
+      y: { beginAtZero: true, grid: { color: '#EEF1F8' }, ticks: { font: { size: 10 } } },
+      x: { grid: { display: false }, ticks: { font: { size: 9 } } }
+    }
+  }
+});
+
+// ── CHART 3: Industria Vallès por CNAE ──
+new Chart(document.getElementById('chartCnae'), {
+  type: 'bar',
+  data: {
+    labels: ['CNAE 2042\nCosméticos','CNAE 2041\nDetergentes','CNAE 1399\nTextil téc.','CNAE 3250\nMédico-dental','CNAE 2059\nQuímicos','CNAE 1044\nAceites','Otros'],
+    datasets: [{
+      data: [7, 10, 8, 2, 5, 2, 9],
+      backgroundColor: '#1E4DB7',
+      borderRadius: 5
+    }]
+  },
+  options: {
+    indexAxis: 'y',
+    responsive: true, maintainAspectRatio: true,
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { beginAtZero: true, grid: { color: '#EEF1F8' }, ticks: { font: { size: 10 } } },
+      y: { grid: { display: false }, ticks: { font: { size: 9 } } }
+    }
+  }
+});
+
+// ── CHART 4: Pain Points ──
+new Chart(document.getElementById('chartPainPoints'), {
+  type: 'radar',
+  data: {
+    labels: ['Fulfillment\n3PL', 'Logística\nInversa', 'Cross-\nborder', 'vs Amazon\nFBA', 'Picos\ndemanda', 'White\nglove', 'Suscripción\nrecurrente'],
+    datasets: [{
+      label: 'Empresas afectadas',
+      data: [18, 11, 14, 8, 9, 6, 3],
+      backgroundColor: 'rgba(30,77,183,0.15)',
+      borderColor: '#1E4DB7',
+      borderWidth: 2,
+      pointBackgroundColor: '#1E4DB7',
+      pointRadius: 4
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: true,
+    plugins: { legend: { display: false } },
+    scales: {
+      r: {
+        beginAtZero: true,
+        max: 20,
+        ticks: { display: false },
+        grid: { color: '#DDE3EF' },
+        pointLabels: { font: { size: 9 } }
+      }
+    }
+  }
+});
+</script>
+</body>
+</html>
